@@ -1,6 +1,6 @@
-import { Equal, Expect } from "../helpers/type-utils";
+import { Equal, Expect } from '../helpers/type-utils';
 
-export const createSet = () => {
+export const createSet = <T>(): Set<T> => {
   return new Set();
 };
 
@@ -8,8 +8,4 @@ const stringSet = createSet<string>();
 const numberSet = createSet<number>();
 const unknownSet = createSet();
 
-type tests = [
-  Expect<Equal<typeof stringSet, Set<string>>>,
-  Expect<Equal<typeof numberSet, Set<number>>>,
-  Expect<Equal<typeof unknownSet, Set<unknown>>>,
-];
+type tests = [Expect<Equal<typeof stringSet, Set<string>>>, Expect<Equal<typeof numberSet, Set<number>>>, Expect<Equal<typeof unknownSet, Set<unknown>>>];
