@@ -1,6 +1,8 @@
-import { Equal, Expect } from "../helpers/type-utils";
+import { Equal, Expect } from '../helpers/type-utils';
 
-type DeepPartial<T> = unknown;
+type DeepPartial<T> = {
+  [key in keyof T]?: DeepPartial<T[key]>;
+};
 
 type MyType = {
   a: string;
@@ -38,5 +40,5 @@ type tests = [
         };
       }
     >
-  >
+  >,
 ];

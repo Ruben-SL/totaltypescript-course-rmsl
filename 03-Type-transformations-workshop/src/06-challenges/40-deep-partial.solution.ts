@@ -1,8 +1,6 @@
-import { Equal, Expect } from "../helpers/type-utils";
+import { Equal, Expect } from '../helpers/type-utils';
 
-type DeepPartial<T> = T extends Array<infer U>
-  ? Array<DeepPartial<U>>
-  : { [K in keyof T]?: DeepPartial<T[K]> };
+type DeepPartial<T> = T extends Array<infer U> ? Array<DeepPartial<U>> : { [K in keyof T]?: DeepPartial<T[K]> };
 
 type MyType = {
   a: string;

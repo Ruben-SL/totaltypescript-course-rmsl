@@ -16,6 +16,6 @@ type Fruit =
 
 type TransformedFruit = {
   [key in Fruit as key['name']]: `${key['name']}:${key['color']}`;
-};
+}[Fruit['name']];
 
 type tests = [Expect<Equal<TransformedFruit, 'apple:red' | 'banana:yellow' | 'orange:orange'>>];
