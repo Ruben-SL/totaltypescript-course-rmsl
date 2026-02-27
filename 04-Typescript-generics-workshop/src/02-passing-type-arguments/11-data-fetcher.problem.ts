@@ -1,16 +1,14 @@
-import { expect, it } from "vitest";
-import { Equal, Expect } from "../helpers/type-utils";
+import { expect, it } from 'vitest';
+import { Equal, Expect } from '../helpers/type-utils';
 
-const fetchData = async (url: string) => {
-  const data = await fetch(url).then((response) => response.json());
+const fetchData = async <TResponse>(url: string): Promise<TResponse> => {
+  const data: TResponse = await fetch(url).then((response) => response.json());
   return data;
 };
 
-it("Should fetch data from an API", async () => {
-  const data = await fetchData<{ name: string }>(
-    "https://swapi.py4e.com/api/people/1",
-  );
-  expect(data.name).toEqual("Luke Skywalker");
+it('Should fetch data from an API', async () => {
+  const data = await fetchData<{ name: string }>('https://swapi.py4e.com/api/people/1');
+  expect(data.name).toEqual('Luke Skywalker');
 
   type tests = [Expect<Equal<typeof data, { name: string }>>];
 });
