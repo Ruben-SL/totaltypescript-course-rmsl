@@ -1,6 +1,6 @@
 const presetSizes = {
-  xs: "0.5rem",
-  sm: "1rem",
+  xs: '0.5rem',
+  sm: '1rem',
 };
 
 type Size = keyof typeof presetSizes;
@@ -13,7 +13,7 @@ type Size = keyof typeof presetSizes;
  * a Size. But there's an issue (see below).
  */
 
-type LooseSize = Size | string;
+type LooseSize = Size | (string & {});
 
 export const Icon = (props: { size: LooseSize }) => {
   return (
@@ -42,9 +42,9 @@ export const Icon = (props: { size: LooseSize }) => {
   {/* 1. Try to find a way to express the type LooseSize in a way that */}
   {/* gives autocomplete for 'sm' and 'xs' while also letting the user */}
   {/* pass any value. */}
-  <Icon size="sm"></Icon>
-  <Icon size="xs"></Icon>
-  <Icon size="10px"></Icon>
+  <Icon size='sm'></Icon>
+  <Icon size='xs'></Icon>
+  <Icon size='10px'></Icon>
 </>;
 
 // This is a tough one! If you get stuck, jump right to the solution.
