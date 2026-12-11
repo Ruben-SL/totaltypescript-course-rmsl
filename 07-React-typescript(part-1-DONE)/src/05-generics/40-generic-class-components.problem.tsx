@@ -1,5 +1,5 @@
-import React, { ReactNode } from "react";
-import { Equal, Expect } from "../helpers/type-utils";
+import React, { ReactNode } from 'react';
+import { Equal, Expect } from '../helpers/type-utils';
 
 interface TableProps {
   rows: any[];
@@ -23,7 +23,7 @@ export class Table extends React.Component<TableProps> {
 const data = [
   {
     id: 1,
-    name: "John",
+    name: 'John',
   },
 ];
 
@@ -43,8 +43,7 @@ export const Parent = () => {
               }
             </td>
           );
-        }}
-      ></Table>
+        }}></Table>
     </div>
   );
 };

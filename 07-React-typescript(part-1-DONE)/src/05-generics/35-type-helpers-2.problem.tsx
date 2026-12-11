@@ -1,4 +1,5 @@
-import { ChangeEventHandler } from "react";
+import { ChangeEventHandler } from 'react';
+import { Nullable } from 'vitest';
 
 /**
  * It would be really nice to refactor this so that it's
@@ -8,20 +9,14 @@ import { ChangeEventHandler } from "react";
  * and returns it along with a union with all of its
  * keys turned to undefined.
  */
-export type InputProps = (
-  | {
-      value: string;
-      onChange: ChangeEventHandler;
-    }
-  | {
-      value?: undefined;
-      onChange?: undefined;
-    }
-) & {
+
+type nullableHelper<T> = T | Nullable<T>;
+
+export type InputProps<T> = (T | Nullable<T>) & {
   label: string;
 };
 
-export const Input = ({ label, ...props }: InputProps) => {
+export const Input = ({ label, ...props }: InputProps<{ value: string; onChange: ChangeEventHandler }>) => {
   return (
     <div>
       <label>
@@ -35,14 +30,14 @@ export const Input = ({ label, ...props }: InputProps) => {
 export const Test = () => {
   return (
     <div>
-      <Input label="Greeting" value="Hello" onChange={() => {}} />
-      <Input label="Greeting" />
+      <Input label='Greeting' value='Hello' onChange={() => {}} />
+      <Input label='Greeting' />
 
       {/* @ts-expect-error */}
-      <Input label="Greeting" value="Hello" />
+      <Input label='Greeting' value='Hello' />
 
       {/* @ts-expect-error */}
-      <Input label="Greeting" onChange={() => {}} />
+      <Input label='Greeting' onChange={() => {}} />
     </div>
   );
 };

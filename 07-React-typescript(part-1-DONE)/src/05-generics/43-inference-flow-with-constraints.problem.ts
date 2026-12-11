@@ -1,8 +1,8 @@
-import { createUser } from "fake-external-lib";
-import { useState } from "react";
-import { Equal, Expect } from "../helpers/type-utils";
+import { createUser } from 'fake-external-lib';
+import { useState } from 'react';
+import { Equal, Expect } from '../helpers/type-utils';
 
-type Mutation = (...args: any[]) => Promise<any>;
+type Mutation = (...args: Parameters<typeof createUser>[]) => Promise<ReturnType<typeof createUser>>;
 
 interface UseMutationReturn {
   mutate: Mutation;
@@ -37,20 +37,20 @@ const mutation = useMutation({
   mutation: createUser,
 });
 
-mutation.mutate({ name: "John Doe", email: "john@doe.com" });
+mutation.mutate({ name: 'John Doe', email: 'john@doe.com' });
 
 // @ts-expect-error email missing!
-mutation.mutate({ name: "John Doe" });
+mutation.mutate({ name: 'John Doe' });
 
 mutation.mutate(
   {
-    name: "John Doe",
-    email: "john@doe.com",
+    name: 'John Doe',
+    email: 'john@doe.com',
   },
   {
     throwOnError: true,
     // @ts-expect-error extra prop
-    extra: "oh dear",
+    extra: 'oh dear',
   },
 );
 

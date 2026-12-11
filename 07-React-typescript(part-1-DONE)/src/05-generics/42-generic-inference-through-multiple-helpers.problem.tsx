@@ -1,13 +1,15 @@
-import { Equal, Expect } from "../helpers/type-utils";
+import { Equal, Expect } from '../helpers/type-utils';
 
-interface Button {
-  value: string;
+type buttonAction = 'add' | 'delete';
+
+interface Button<T> {
+  value: T;
   label: string;
 }
 
-interface ButtonGroupProps {
-  buttons: Button[];
-  onClick: (value: string) => void;
+interface ButtonGroupProps<T> {
+  buttons: Button<T>[];
+  onClick: (value: Button<T>['value']) => void;
 }
 
 /**
@@ -19,7 +21,7 @@ interface ButtonGroupProps {
  *
  * 1. Try to solve this problem using generics.
  */
-const ButtonGroup = (props: ButtonGroupProps) => {
+const ButtonGroup = (props: ButtonGroupProps<buttonAction>) => {
   return (
     <div>
       {props.buttons.map((button) => {
@@ -28,8 +30,7 @@ const ButtonGroup = (props: ButtonGroupProps) => {
             key={button.value}
             onClick={() => {
               props.onClick(button.value);
-            }}
-          >
+            }}>
             {button.label}
           </button>
         );
@@ -41,17 +42,16 @@ const ButtonGroup = (props: ButtonGroupProps) => {
 <>
   <ButtonGroup
     onClick={(value) => {
-      type test = Expect<Equal<typeof value, "add" | "delete">>;
+      type test = Expect<Equal<typeof value, 'add' | 'delete'>>;
     }}
     buttons={[
       {
-        value: "add",
-        label: "Add",
+        value: 'add',
+        label: 'Add',
       },
       {
-        value: "delete",
-        label: "Delete",
+        value: 'delete',
+        label: 'Delete',
       },
-    ]}
-  ></ButtonGroup>
+    ]}></ButtonGroup>
 </>;
